@@ -19,7 +19,7 @@ function randomGap() {
 }
 
 function createRandomPlatform(y) {
-  const range = Math. floor(Math.random() * 51) + 54;
+  const range = Math.floor(Math.random() * 51) + 54;
   const x = Math.floor(Math.random() * (width - 100 - 2 * range)) + range;
   const moving = Math.random() < 0.5; // 5 from the 10 platforms are moving platforms
   const breaking = !moving && Math.random() < 0.5;
@@ -86,12 +86,6 @@ function updateGame() {
       if (platform.breaking) {
         platform.broken = true;
       }
-
-      for (const other of platforms) {
-        if (other.y >= platform.y) {
-          other.reached = true;
-        }
-      }
       break;
     }
   }
@@ -109,16 +103,6 @@ function updateGame() {
   platforms = platforms.filter((platform) => platform.y < height + 50);
 
   fillPlatforms();
-
-  const nextPlatform = findNextPlatform();
-  if (
-    nextPlatform &&
-    rabbit.velocityY > 0 &&
-    rabbit.y + rabbit.h > nextPlatform.y + nextPlatform.h
-  ) {
-    loseGame();
-  }
-
   if (rabbit.y > height) {
     loseGame();
   }
@@ -162,7 +146,7 @@ function drawStartScreen() {
 function draw() {
   background("#00FFFF");
 
-  if (gameStarted && !gameOver) { 
+  if (gameStarted && !gameOver) {
     updateGame();
   }
 
