@@ -145,7 +145,7 @@ function drawLoseScreen() {
 function draw() {
   background("#00FFFF");
 
-  if (!gameOver) {
+  if (gameStarted && !gameOver) {
     updateGame();
   }
 
@@ -164,4 +164,3 @@ function keyPressed() {
     resetGame();
   }
 }
- 
