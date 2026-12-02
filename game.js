@@ -19,7 +19,7 @@ function randomGap() {
 }
 
 function createRandomPlatform(y) {
-  const range = Math. floor(Math.random() * 51) + 54;
+  const range = Math.floor(Math.random() * 51) + 54;
   const x = Math.floor(Math.random() * (width - 100 - 2 * range)) + range;
   const moving = Math.random() < 0.5; // 5 from the 10 platforms are moving platforms
   const breaking = !moving && Math.random() < 0.5;
@@ -162,7 +162,7 @@ function drawStartScreen() {
 function draw() {
   background("#00FFFF");
 
-  if (gameStarted && !gameOver) { 
+  if (gameStarted && !gameOver) {
     updateGame();
   }
 
