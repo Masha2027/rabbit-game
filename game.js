@@ -162,7 +162,7 @@ function drawStartScreen() {
 function draw() {
   background("#00FFFF");
 
-  if (gameStarted && !gameOver) {
+  if (gameStarted && !gameOver) { 
     updateGame();
   }
 
