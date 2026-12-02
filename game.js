@@ -1,7 +1,7 @@
 import { Rabbit } from "./character.js";
 import { Platform } from "./platform.js";
 
-const rabbit = new Rabbit(200, 300);
+const rabbit = new Rabbit(200, 300); //declares a variable 'rabbit', new Rabbit creates a new Rabbit from our rabbit class
 let platforms = []; // the list: all platforms will be displayed here
 let gameOver = false;
 let gameStarted = false; //false = start screen is showing
