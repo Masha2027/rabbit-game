@@ -4,6 +4,7 @@ import { Platform } from "./platform.js";
 const rabbit = new Rabbit(200, 300);
 let platforms = []; // the list: all platforms will be displayed here
 let gameOver = false;
+let gameStarted = false; //false = start screen is showing
 const scrollLine = 300;
 
 // Function that makes one platform and puts it in the list
@@ -18,10 +19,10 @@ function randomGap() {
 }
 
 function createRandomPlatform(y) {
-  const range = Math.floor(Math.random() * 51) + 54;
+  const range = Math. floor(Math.random() * 51) + 54;
   const x = Math.floor(Math.random() * (width - 100 - 2 * range)) + range;
   const moving = Math.random() < 0.5; // 5 from the 10 platforms are moving platforms
-  const breaking = !moving && Math.random() < 0.3;
+  const breaking = !moving && Math.random() < 0.5;
   createPlatform(x, y, range, moving, breaking);
 }
 
@@ -36,6 +37,7 @@ function fillPlatforms() {
 function resetGame() {
   platforms = [];
   gameOver = false;
+  gameStarted = false; //goes back to the start scren
 
   rabbit.x = 220;
   rabbit.y = height - 140;
@@ -141,11 +143,26 @@ function drawLoseScreen() {
   pop();
 }
 
+function drawStartScreen() {
+  push();
+  noStroke();
+  fill(0, 0, 0, 170);
+  rect(0, 0, width, height);
+  textAlign(CENTER, CENTER);
+  fill("#e75dc9");
+  textSize(46);
+  text("Rabbit Doodle Jump", width / 2, height / 2 - 50);
+
+  textSize(24);
+  text("Press SPACE to start", width / 2, height / 2 + 60);
+  pop();
+}
+
 // 1 draw for the whole game
 function draw() {
   background("#00FFFF");
 
-  if (gameStarted && !gameOver) {
+  if (gameStarted && !gameOver) { 
     updateGame();
   }
 
@@ -154,13 +171,19 @@ function draw() {
   }
   rabbit.display();
 
-  if (gameOver) {
+  if (!gameStarted) {
+    drawStartScreen();
+  } else if (gameOver) {
     drawLoseScreen();
   }
 }
 
 function keyPressed() {
-  if (gameOver && key === " ") {
-    resetGame();
+  if (key !== " ") return;
+
+  if (!gameStarted) {
+    gameStarted = true; // start screen -> play
+  } else if (gameOver) {
+    resetGame(); // lose screen -> start screen
   }
 }
