@@ -6,16 +6,16 @@ export class Platform {
     this.w = 100;
     this.h = 30;
     this.moving = moving;
-    this.speed = moving ? 2 : 0;
-    this.maxX = x + this.range;
-    this.minX = x - this.range;
+    this.speed = moving ? 2 : 0; //ternary operator
+    this.maxX = x + this.range; //limit of movement is calucated
+    this.minX = x - this.range; 
 
     this.breaking = breaking;
     this.broken = false;
     this.fallSpeed = 0;
   }
 
-  drawPlatform() {
+  drawPlatform() {//booleans for colours of the platforms
     if (this.breaking) {
       fill(this.broken ? "#FFFD74" : "red");
     } else {
@@ -24,18 +24,18 @@ export class Platform {
     rect(this.x, this.y, this.w, this.h);
   }
 
-  // make platform move
+  // make platform move and/or break
   movePlatform() {
-    if (this.broken) {
-      this.fallSpeed += 0.5;
-      this.y += this.fallSpeed;
-      return;
+    if (this.broken) { //decides is platforms breaks and the rest continues
+      this.fallSpeed += 0.5; //increases speed
+      this.y += this.fallSpeed; //moves platform down with that speed
+      return; //makes sure falling platforms doesnt go sideways
     }
 
-    this.x += this.speed;
+    this.x += this.speed; //sideways movement
 
     if (this.x > this.maxX || this.x < this.minX) {
-      this.speed = -this.speed;
+      this.speed = -this.speed; //boundries of sideway movements
     }
   }
 }
