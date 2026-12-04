@@ -4,12 +4,12 @@ export class Rabbit {
     this.y = y;
     this.w = 60;
     this.h = 90;
-    this.velocityY = 0; //this is how fast the rabbit moves up and down now
-    this.gravity = 0.4; //this is how strong the rabbit gets pulled down
+    this.velocityY = 0; //how fast the rabbit moves up and down
+    this.gravity = 0.4; //how strong the rabbit gets pulled down
   }
 
   jump() {
-    this.velocityY = -12; //negative number means upwards
+    this.velocityY = -12; //power of the jump upwards
   }
 
   fall() {
@@ -18,21 +18,21 @@ export class Rabbit {
   }
 
   moveLeft() {
-    this.x -= 5; //what does this influence?
+    this.x -= 10; //power of stepping left
   }
 
   moveRight() {
-    this.x += 5;
+    this.x += 10; //power of stepping right
   }
 
   isLandingOn(platform, previousBottom) {
     const bottom = this.y + this.h;
     return (
-      this.velocityY > 0 && // only while falling
+      this.velocityY > 0 && // rabbit is going down
       previousBottom <= platform.y && // feet were above the platform
-      bottom >= platform.y && // feet are now at or below its top
-      this.x + this.w >= platform.x && // horizontally overlapping
-      this.x <= platform.x + platform.w
+      bottom >= platform.y && // feet are now at or below the top platform
+      this.x + this.w >= platform.x && // rabbits rightside bigger than platforms leftside
+      this.x <= platform.x + platform.w // rabbits leftside bigger than platforms rightside
     );
   }
 
@@ -78,9 +78,9 @@ export class Rabbit {
       this.x + 35,
       this.y + 45,
       this.x + 28,
-      this.y + 52
+      this.y + 52,
     );
 
-    pop(); // puts the style settings back
+    pop(); // saves our colour/style settings
   }
 }
