@@ -10,16 +10,16 @@ const scrollLine = 300;
 // Function that makes one platform and puts it in the list
 function createPlatform(x, y, range, moving, breaking = false) {
   const platform = new Platform(x, y, range, moving, breaking);
-  platforms.push(platform);
-  return platform;
+  platforms.push(platform); //with push we put it in the end of the array
+  return platform; //The function hands the new platform back to whoever called it
 }
 
 function randomGap() {
-  return Math.floor(Math.random() * 31) + 100;
+  return Math.floor(Math.random() * 31) + 100; 
 }
 
 function createRandomPlatform(y) {
-  const range = Math.floor(Math.random() * 51) + 54;
+  const range = Math.floor(Math.random() * 51) + 54;  
   const x = Math.floor(Math.random() * (width - 100 - 2 * range)) + range;
   const moving = Math.random() < 0.5; // 5 from the 10 platforms are moving platforms
   const breaking = !moving && Math.random() < 0.5;
