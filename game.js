@@ -55,35 +55,30 @@ function setup() {
   resetGame();
 }
 
-function findNextPlatform() {
-  return platforms.find(function (platform) {
-    return !platform.reached;
-  });
-}
-
-
 function updateGame() {
   // rabbit
   const previousBottom = rabbit.y + rabbit.h; // where the feet were before moving
-  rabbit.fall();
+  rabbit.fall(); //moves rabbit up/down
 
   // Move the platforms
   for (const platform of platforms) {
-    platform.movePlatform();
+    platform.movePlatform(); //activates moving platforms
   }
 
   if (keyIsDown(LEFT_ARROW)) {
     rabbit.moveLeft();
   }
+
   if (keyIsDown(RIGHT_ARROW)) {
     rabbit.moveRight();
   }
 
   for (const platform of platforms) {
+    //landing check - bounce on platform & breaks pf if breaking onex
     if (platform.broken) continue;
 
     if (rabbit.isLandingOn(platform, previousBottom)) {
-      rabbit.y = platform.y - rabbit.h;
+      rabbit.y = platform.y - rabbit.h; //puts feet on platform
       rabbit.jump();
 
       if (platform.breaking) {
