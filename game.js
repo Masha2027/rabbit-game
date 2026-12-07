@@ -9,21 +9,20 @@ const scrollLine = 300; //scrolling upward to make field infinity, 300 is natura
 
 // Function that makes one platform from the class and puts at end of the array
 function createPlatform(x, y, range, moving, breaking = false) {
-  const platform = new Platform(x, y, range, moving, breaking); //new platform from class
-  platforms.push(platform); // added to end of the array
+  const platform = new Platform(x, y, range, moving, breaking);
+  platforms.push(platform);
   return platform;
 }
 
 function randomGap() {
-  //gaps between the platforms
   return Math.floor(Math.random() * 31) + 100;
 }
 
 function createRandomPlatform(y) {
-  const range = Math.floor(Math.random() * 100) + 60; //distance platform moves to each side
-  const x = Math.floor(Math.random() * (width - 100 - 2 * range)) + range; //keeps platform on screen, allowed zone to move
-  const moving = Math.random() < 0.5; // half of platforms move
-  const breaking = !moving && Math.random() < 0.5; //not moving? means can break 25% chance
+  const range = Math.floor(Math.random() * 51) + 54;
+  const x = Math.floor(Math.random() * (width - 100 - 2 * range)) + range;
+  const moving = Math.random() < 0.5; // 5 from the 10 platforms are moving platforms
+  const breaking = !moving && Math.random() < 0.5;
   createPlatform(x, y, range, moving, breaking);
 }
 
