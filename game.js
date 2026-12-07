@@ -1,33 +1,35 @@
 import { Rabbit } from "./character.js";
 import { Platform } from "./platform.js";
 
-const rabbit = new Rabbit(200, 300); //declares a variable 'rabbit', new Rabbit creates a new Rabbit from our rabbit class
-let platforms = []; // the list: all platforms will be displayed here
+const rabbit = new Rabbit(200, 300); //declares a variable rabbit, creates a new Rabbit from our rabbit class
+let platforms = []; // the array - all platforms will be displayed here
 let gameOver = false;
 let gameStarted = false; //false = start screen is showing
-const scrollLine = 300;
+const scrollLine = 300; //scrolling upward to make field infinity, 300 is natural number
 
-// Function that makes one platform and puts it in the list
+// Function that makes one platform from the class and puts at end of the array
 function createPlatform(x, y, range, moving, breaking = false) {
-  const platform = new Platform(x, y, range, moving, breaking);
-  platforms.push(platform);
+  const platform = new Platform(x, y, range, moving, breaking); //new platform from class
+  platforms.push(platform); // added to end of the array
   return platform;
 }
 
 function randomGap() {
+  //gaps between the platforms
   return Math.floor(Math.random() * 31) + 100;
 }
 
 function createRandomPlatform(y) {
-  const range = Math.floor(Math.random() * 51) + 54;
-  const x = Math.floor(Math.random() * (width - 100 - 2 * range)) + range;
-  const moving = Math.random() < 0.5; // 5 from the 10 platforms are moving platforms
-  const breaking = !moving && Math.random() < 0.5;
+  const range = Math.floor(Math.random() * 100) + 60; //distance platform moves to each side
+  const x = Math.floor(Math.random() * (width - 100 - 2 * range)) + range; //keeps platform on screen, allowed zone to move
+  const moving = Math.random() < 0.5; // half of platforms move
+  const breaking = !moving && Math.random() < 0.5; //not moving? means can break 25% chance
   createPlatform(x, y, range, moving, breaking);
 }
 
 function fillPlatforms() {
-  let top = platforms[platforms.length - 1].y; //?
+  //creates platforms untill space above is full -loop
+  let top = platforms[platforms.length - 1].y; //holds y-position of last platform in array (highest platform)
   while (top > -100) {
     top -= randomGap();
     createRandomPlatform(top);
@@ -37,7 +39,7 @@ function fillPlatforms() {
 function resetGame() {
   platforms = [];
   gameOver = false;
-  gameStarted = false; //goes back to the start scren
+  gameStarted = false; //goes back to the start screen
 
   rabbit.x = 220;
   rabbit.y = height - 140;
@@ -45,7 +47,6 @@ function resetGame() {
   rabbit.jump();
 
   const startPlatform = createPlatform(rabbit.x - 20, height - 50, 0, false);
-  startPlatform.reached = true;
   fillPlatforms();
 }
 
@@ -56,8 +57,11 @@ function setup() {
 }
 
 function findNextPlatform() {
-  return platforms.find((platform) => !platform.reached);
+  return platforms.find(function (platform) {
+    return !platform.reached;
+  });
 }
+
 
 function updateGame() {
   // rabbit
