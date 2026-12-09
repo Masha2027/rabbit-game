@@ -34,7 +34,7 @@ export class Platform {
 
     this.x += this.speed; //sideways movement
 
-    if (this.x > this.maxX || this.x < this.minX) {
+    if (this.x > this.maxX || this.x < this.minX) { 
       this.speed = -this.speed; //boundries of sideway movements
     }
   }
