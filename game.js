@@ -1,25 +1,25 @@
 import { Rabbit } from "./character.js";
 import { Platform } from "./platform.js";
 
-const rabbit = new Rabbit(200, 300); //declares a variable rabbit, creates a new Rabbit from our rabbit class
-let platforms = []; // the array - all platforms will be displayed here
+const rabbit = new Rabbit(200, 300);
+let platforms = []; // platform array (list)
 let gameOver = false;
-let gameStarted = false; //false = start screen is showing
-const scrollLine = 300; //scrolling upward to make field infinity, 300 is natural number
+let gameStarted = false;
+const scrollLine = 300;
 
-// Function that makes one platform from the class and puts at end of the array
+// makes platform from class platform
 function createPlatform(x, y, range, moving, breaking = false) {
   const platform = new Platform(x, y, range, moving, breaking);
-  platforms.push(platform);
+  platforms.push(platform); //adds platform to end array list
   return platform;
 }
 
 function randomGap() {
-  return Math.floor(Math.random() * 31) + 100;
+  return Math.floor(Math.random() * 31) + 110;
 }
 
 function createRandomPlatform(y) {
-  const range = Math.floor(Math.random() * 51) + 54;
+  const range = Math.floor(Math.random() * 100) + 50;
   const x = Math.floor(Math.random() * (width - 100 - 2 * range)) + range;
   const moving = Math.random() < 0.5; // 5 from the 10 platforms are moving platforms
   const breaking = !moving && Math.random() < 0.5;
@@ -27,9 +27,10 @@ function createRandomPlatform(y) {
 }
 
 function fillPlatforms() {
-  //creates platforms untill space above is full -loop
-  let top = platforms[platforms.length - 1].y; //holds y-position of last platform in array (highest platform)
+  //creates platforms untill space above is full =loop
+  let top = platforms[platforms.length - 1].y; //shows y-position of last platform in array (highest platform)
   while (top > -100) {
+    //if true -continue rest
     top -= randomGap();
     createRandomPlatform(top);
   }
@@ -49,18 +50,17 @@ function resetGame() {
   fillPlatforms();
 }
 
-// 1 setup for the whole game
 function setup() {
   createCanvas(500, 800);
   resetGame();
 }
 
-function updateGame() {
-  // rabbit
-  const previousBottom = rabbit.y + rabbit.h; // where the feet were before moving
-  rabbit.fall(); //moves rabbit up/down
+function activateGame() {
+  
+  const previousBottom = rabbit.y + rabbit.h; // where rabbit was before moving
+  rabbit.fall(); 
 
-  // Move the platforms
+
   for (const platform of platforms) {
     platform.movePlatform(); //activates moving platforms
   }
@@ -74,7 +74,7 @@ function updateGame() {
   }
 
   for (const platform of platforms) {
-    //landing check - bounce on platform & breaks pf if breaking onex
+    //landing check - bounce on pf & breaks pf if its breaking one
     if (platform.broken) continue;
 
     if (rabbit.isLandingOn(platform, previousBottom)) {
@@ -93,15 +93,16 @@ function updateGame() {
     const scrollAmount = scrollLine - rabbit.y; //calculates scrollamount pixels
     rabbit.y = scrollLine; //puts rabbit back on line 300
 
-    for (const platform of platforms) {//every new platform add scrollamount - creates infinite screen
+    for (const platform of platforms) {
+      //every new platform add scrollamount - creates infinite screen
       platform.y += scrollAmount;
     }
   }
 
-  platforms = platforms.filter((platform) => platform.y < height + 50);//removes lowest platforms from screen
+  platforms = platforms.filter((platform) => platform.y < height + 50); //removes lowest platforms from screen
 
   fillPlatforms(); //adds platforms at top - loop
-  if (rabbit.y > height) { 
+  if (rabbit.y > height) {
     loseGame();
   }
 }
@@ -145,7 +146,7 @@ function draw() {
   background("#00FFFF");
 
   if (gameStarted && !gameOver) {
-    updateGame();
+    activateGame();
   }
 
   for (const platform of platforms) {
@@ -161,7 +162,7 @@ function draw() {
 }
 
 function keyPressed() {
-if (key !== " ") return;
+  if (key !== " ") return;
 
   if (!gameStarted) {
     gameStarted = true; // start screen -> play
