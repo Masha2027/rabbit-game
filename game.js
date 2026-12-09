@@ -56,10 +56,8 @@ function setup() {
 }
 
 function activateGame() {
-  
   const previousBottom = rabbit.y + rabbit.h; // where rabbit was before moving
-  rabbit.fall(); 
-
+  rabbit.fall();
 
   for (const platform of platforms) {
     platform.movePlatform(); //activates moving platforms
@@ -94,14 +92,14 @@ function activateGame() {
     rabbit.y = scrollLine; //puts rabbit back on line 300
 
     for (const platform of platforms) {
-      //every new platform add scrollamount - creates infinite screen
+      //for every new platform add scrollamount - creates infinite screen
       platform.y += scrollAmount;
     }
   }
 
   platforms = platforms.filter((platform) => platform.y < height + 50); //removes lowest platforms from screen
-
   fillPlatforms(); //adds platforms at top - loop
+
   if (rabbit.y > height) {
     loseGame();
   }
@@ -141,7 +139,6 @@ function drawStartScreen() {
   pop();
 }
 
-// 1 draw for the whole game
 function draw() {
   background("#00FFFF");
 
