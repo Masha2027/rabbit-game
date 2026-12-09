@@ -28,16 +28,16 @@ export class Rabbit {
   isLandingOn(platform, previousBottom) {
     const bottom = this.y + this.h;
     return (
-      this.velocityY > 0 && // rabbit is going down
-      previousBottom <= platform.y && // feet were above the platform
+      this.velocityY > 0 && 
+      previousBottom <= platform.y && // rabbit must be above platform
       bottom >= platform.y && // feet are now at or below the top platform
-      this.x + this.w >= platform.x && // rabbits rightside bigger than platforms leftside
-      this.x <= platform.x + platform.w // rabbits leftside bigger than platforms rightside
+      this.x + this.w >= platform.x && 
+      this.x <= platform.x + platform.w //lands rabbit on middle platform
     );
   }
 
   display() {
-    push(); // saves the style we have
+    push();
 
     //body
     fill("beige");
@@ -81,6 +81,6 @@ export class Rabbit {
       this.y + 52,
     );
 
-    pop(); // saves our colour/style settings
+    pop();
   }
 }

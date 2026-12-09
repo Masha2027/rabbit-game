@@ -24,17 +24,17 @@ export class Platform {
     rect(this.x, this.y, this.w, this.h);
   }
 
-  // make platform move and/or break
+  
   movePlatform() {
-    if (this.broken) { //decides is platforms breaks and the rest continues
-      this.fallSpeed += 0.5; //increases speed
-      this.y += this.fallSpeed; //moves platform down with that speed
-      return; //makes sure falling platforms doesnt go sideways
+    if (this.broken) {
+      this.fallSpeed += 0.5; //decides speed
+      this.y += this.fallSpeed; //actives move
+      return; //doesn't move breaking platform sideways
     }
 
     this.x += this.speed; //sideways movement
 
-    if (this.x > this.maxX || this.x < this.minX) { 
+    if (this.x > this.maxX || this.x < this.minX) {
       this.speed = -this.speed; //boundries of sideway movements
     }
   }
