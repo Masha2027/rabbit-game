@@ -90,18 +90,18 @@ function updateGame() {
 
   //Scrolling
   if (rabbit.y < scrollLine) {
-    const scrollAmount = scrollLine - rabbit.y;
-    rabbit.y = scrollLine;
+    const scrollAmount = scrollLine - rabbit.y; //calculates scrollamount pixels
+    rabbit.y = scrollLine; //puts rabbit back on line 300
 
-    for (const platform of platforms) {
+    for (const platform of platforms) {//every new platform add scrollamount - creates infinite screen
       platform.y += scrollAmount;
     }
   }
 
-  platforms = platforms.filter((platform) => platform.y < height + 50);
+  platforms = platforms.filter((platform) => platform.y < height + 50);//removes lowest platforms from screen
 
-  fillPlatforms();
-  if (rabbit.y > height) {
+  fillPlatforms(); //adds platforms at top - loop
+  if (rabbit.y > height) { 
     loseGame();
   }
 }
@@ -161,7 +161,7 @@ function draw() {
 }
 
 function keyPressed() {
-  if (key !== " ") return;
+if (key !== " ") return;
 
   if (!gameStarted) {
     gameStarted = true; // start screen -> play
