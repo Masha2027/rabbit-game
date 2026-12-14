@@ -15,7 +15,7 @@ function createPlatform(x, y, range, moving, breaking = false) {
 }
 
 function randomGap() {
-  return Math.floor(Math.random() * 31) + 110;
+  return Math.floor(Math.random() * 20) + 110;
 }
 
 function createRandomPlatform(y) {
@@ -28,9 +28,9 @@ function createRandomPlatform(y) {
 
 function fillPlatforms() {
   //creates platforms untill space above is full =loop
-  let top = platforms[platforms.length - 1].y; //shows y-position of last platform in array (highest platform)
+  let top = platforms[platforms.length - 1].y; //define  y-position of last platform in array (highest platform)
   while (top > -100) {
-    //if true -continue rest
+    //if true -continue to the rest
     top -= randomGap();
     createRandomPlatform(top);
   }

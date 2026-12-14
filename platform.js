@@ -9,7 +9,6 @@ export class Platform {
     this.speed = moving ? 2 : 0; //ternary operator
     this.maxX = x + this.range; //limit of movement is calucated
     this.minX = x - this.range;
-
     this.breaking = breaking;
     this.broken = false;
     this.fallSpeed = 0;
